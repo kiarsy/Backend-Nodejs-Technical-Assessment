@@ -6,7 +6,8 @@ const provider = new ethers.JsonRpcProvider(process.env.ETH_RPC_URL || 'https://
 exports.getNetwork = async (req, res) => {
 	try {
 		const network = await provider.getNetwork();
-		res.json({ chainId: network.chainId, name: network.name });
+		console.log(network)
+		res.json({ chainId: network.chainId.toString(), name: network.name });
 	} catch (err) {
 		res.status(500).json({ error: err.message });
 	}

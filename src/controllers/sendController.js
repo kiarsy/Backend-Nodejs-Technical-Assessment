@@ -6,6 +6,7 @@ const provider = new ethers.JsonRpcProvider(process.env.ETH_RPC_URL || 'https://
 
 exports.sendTransaction = async (req, res) => {
 	try {
+
 		const { fromPrivateKey, toAddress, amount } = req.body;
 		if (!fromPrivateKey || !toAddress || !amount) {
 			return res.status(400).json({ error: 'Missing required fields' });

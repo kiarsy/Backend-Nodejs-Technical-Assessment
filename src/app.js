@@ -2,7 +2,7 @@
 // Entry point for Express app
 require('dotenv').config();
 const express = require('express');
-const connect = require('mongodb-ci');
+// const connect = require('mongodb-ci');
 const cors = require('cors');
 const morgan = require('morgan');
 const helmet = require('helmet');
@@ -10,7 +10,7 @@ const bodyParser = require('body-parser');
 const app = express();
 
 // db ci connect
-connect();
+// connect();
 
 // Middleware
 app.use(helmet());
@@ -21,18 +21,18 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 
 // Database connection
-const db = require('./db');
+// const db = require('./db');
 
 // Import routes (placeholders)
-// const balanceRoute = require('./routes/balance');
-// const sendRoute = require('./routes/send');
-// const networkRoute = require('./routes/network');
-// const tokenBalanceRoute = require('./routes/tokenBalance');
+const balanceRoute = require('./routes/balance');
+const sendRoute = require('./routes/send');
+const networkRoute = require('./routes/network');
+const tokenBalanceRoute = require('./routes/tokenBalance');
 
-// app.use('/balance', balanceRoute);
-// app.use('/send', sendRoute);
-// app.use('/network', networkRoute);
-// app.use('/token-balance', tokenBalanceRoute);
+app.use('/balance', balanceRoute);
+app.use('/send', sendRoute);
+app.use('/network', networkRoute);
+app.use('/token-balance', tokenBalanceRoute);
 
 app.get('/', (req, res) => {
   res.send('Ethereum Blockchain Service API');

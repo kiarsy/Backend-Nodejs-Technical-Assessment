@@ -4,6 +4,7 @@ const { ethers } = require('ethers');
 // Connect to Ethereum testnet (Goerli by default)
 const provider = new ethers.JsonRpcProvider(process.env.ETH_RPC_URL || 'https://rpc.ankr.com/eth_goerli');
 
+console.log(process.env.ETH_RPC_URL);
 exports.getBalance = async (req, res) => {
 	try {
 		const { address } = req.params;

@@ -4,7 +4,8 @@ const { ethers } = require('ethers');
 const provider = new ethers.JsonRpcProvider(process.env.ETH_RPC_URL || 'https://rpc.ankr.com/eth_goerli');
 
 const ERC20_ABI = [
-	'function balanceOf(address owner) view returns (uint256)'
+	"function balanceOf(address owner) view returns (uint256)",
+	"function decimals() view returns (uint8)"
 ];
 
 exports.getTokenBalance = async (req, res) => {
@@ -14,8 +15,13 @@ exports.getTokenBalance = async (req, res) => {
 			return res.status(400).json({ error: 'Invalid address or tokenAddress' });
 		}
 		const contract = new ethers.Contract(tokenAddress, ERC20_ABI, provider);
-		const balance = await contract.balanceOf(address);
-		res.json({ address, tokenAddress, balance: balance.toString() });
+		const [balance, decimals] = await Promise.all([
+			contract.balanceOf(address),
+			contract.decimals()
+		]);
+		const formattedBalance = ethers.formatUnits(balance, decimals);
+
+		res.json({ address, tokenAddress, balance: formattedBalance });
 	} catch (err) {
 		res.status(500).json({ error: err.message });
 	}
